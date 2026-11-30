@@ -19,6 +19,8 @@ mod rally;
 mod record;
 mod render;
 mod render3d;
+mod splash;
+mod splash_gpu;
 mod structure;
 
 use std::path::{Path, PathBuf};
@@ -81,6 +83,20 @@ impl AnyRenderer {
         match self {
             Self::Classic(r) => r.set_sound(label),
             Self::ThreeD(r) => r.set_sound(label),
+        }
+    }
+
+    fn render_splash(&mut self, frame: Option<&[u8]>, size: (u32, u32)) {
+        match self {
+            Self::Classic(r) => r.render_splash(frame, size),
+            Self::ThreeD(r) => r.render_splash(frame, size),
+        }
+    }
+
+    fn end_splash(&mut self) {
+        match self {
+            Self::Classic(r) => r.end_splash(),
+            Self::ThreeD(r) => r.end_splash(),
         }
     }
 
@@ -195,6 +211,37 @@ struct App {
     audio: Option<audio::Audio>,
     /// `--playtest-log`: the log and the file its rows are appended to.
     playtest: Option<(playtest::PlaytestLog, std::fs::File)>,
+    /// The Bash Games splash while it plays, before the menu
+    /// (`splash.rs`); `None` once it is over or skipped.
+    splash: Option<SplashRun>,
+}
+
+/// The studio's animated logo, packed (`assets/splash/README.md`).
+static SPLASH_PACK: &[u8] = include_bytes!("../assets/splash/bash-games-logo.frames");
+
+/// A splash under way, and when its first frame was drawn: the clock, and
+/// the sting's cue, start there so the two keep time.
+struct SplashRun {
+    splash: splash::Splash<'static>,
+    started: Option<Instant>,
+}
+
+/// The splash to start with: none with `BRYX_SPLASH=off`, or when its pack
+/// cannot be read (the game then simply starts at its menu).
+fn start_splash() -> Option<SplashRun> {
+    if !splash::enabled() {
+        return None;
+    }
+    match splash::Pack::parse(SPLASH_PACK) {
+        Ok(pack) => Some(SplashRun {
+            splash: splash::Splash::new(pack, hud::reduced_motion()),
+            started: None,
+        }),
+        Err(err) => {
+            eprintln!("splash: {err}; starting at the menu");
+            None
+        }
+    }
 }
 
 impl App {
@@ -226,6 +273,7 @@ impl App {
             menu_view: hud::MenuView::default(),
             records: std::collections::HashMap::new(),
             playtest: None,
+            splash: None,
         }
     }
 
@@ -439,6 +487,14 @@ impl ApplicationHandler for App {
                 is_synthetic: false,
                 ..
             } => {
+                // While the splash plays, a key press skips it and does
+                // nothing else: the press is not also a menu choice.
+                if self.splash.is_some() {
+                    if state == ElementState::Pressed && !repeat {
+                        self.end_splash(true);
+                    }
+                    return;
+                }
                 // F11 toggles borderless fullscreen on the current monitor.
                 // The playfield scales and letterboxes as on any resize.
                 if physical_key == PhysicalKey::Code(KeyCode::F11)
@@ -476,6 +532,12 @@ impl ApplicationHandler for App {
                 }
                 self.set_input_key(physical_key, state)
             }
+            // A click skips the splash too.
+            WindowEvent::MouseInput {
+                state: ElementState::Pressed,
+                ..
+            } if self.splash.is_some() => self.end_splash(true),
+            WindowEvent::RedrawRequested if self.splash.is_some() => self.draw_splash(),
             WindowEvent::RedrawRequested => {
                 if let Some(renderer) = &mut self.renderer {
                     renderer.set_record(self.record);
@@ -514,6 +576,13 @@ impl ApplicationHandler for App {
         let Some(window) = &self.window else {
             return;
         };
+        // The game waits behind the splash: no ticks, so the menu's music,
+        // the autopilot and the game's clock all start when it ends.
+        if self.splash.is_some() {
+            self.last_update = Instant::now();
+            window.request_redraw();
+            return;
+        }
 
         let now = Instant::now();
         self.accumulator += now.duration_since(self.last_update).as_secs_f32();
@@ -587,6 +656,56 @@ impl ApplicationHandler for App {
 }
 
 impl App {
+    /// One frame of the splash. Its first frame starts its clock and its
+    /// sting; past its length, or on a frame that cannot be decoded, it
+    /// ends and the menu shows.
+    fn draw_splash(&mut self) {
+        let (Some(run), Some(renderer)) = (&mut self.splash, &mut self.renderer) else {
+            return;
+        };
+        let now = Instant::now();
+        let started = *run.started.get_or_insert_with(|| {
+            if let Some(audio) = &mut self.audio {
+                audio.play_logo();
+            }
+            now
+        });
+        let elapsed = now.duration_since(started).as_secs_f32();
+        let ended = run.splash.timeline.over(elapsed) || {
+            let size = run.splash.size();
+            match run.splash.frame(elapsed) {
+                Ok(frame) => {
+                    renderer.render_splash(frame, size);
+                    false
+                }
+                Err(err) => {
+                    eprintln!("splash: {err}; on to the menu");
+                    true
+                }
+            }
+        };
+        if ended {
+            self.end_splash(false);
+        }
+    }
+
+    /// The splash is over. Played through, its sting rings out under the
+    /// menu (the menu's music waits for it); skipped, the sting is cut
+    /// with it.
+    fn end_splash(&mut self, skipped: bool) {
+        self.splash = None;
+        if let Some(renderer) = &mut self.renderer {
+            renderer.end_splash();
+        }
+        if skipped {
+            if let Some(audio) = &mut self.audio {
+                audio.cut_logo();
+            }
+        }
+        self.last_update = Instant::now();
+        self.accumulator = 0.0;
+    }
+
     /// Keeps the records: when a run ends (Game Over or Victory) beating
     /// the stored best score or best rally, store both and mark the end
     /// screen; clear the marks when the next run starts. Autopilot runs
@@ -817,6 +936,7 @@ fn main() {
         audio::SoundMode::from_env(),
         audio::Soundtrack::from_env(),
     ));
+    app.splash = start_splash();
     if args.autopilot {
         let autopilot = build_autopilot(args.autopilot_every.unwrap_or(1));
         println!("autopilot: {}", autopilot.describe());

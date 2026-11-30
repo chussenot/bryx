@@ -135,6 +135,31 @@ impl Audio {
         }
     }
 
+    /// The splash's sting (`Cue::Logo`), started with its first frame so
+    /// the two keep time. It holds the music: the menu's theme starts when
+    /// it has rung out.
+    pub fn play_logo(&mut self) {
+        #[cfg(feature = "audio")]
+        if let Some(output) = &self.output {
+            let play = Command::Play {
+                sound: cues::Cue::Logo,
+                gain: 1.0,
+                pan: 0.0,
+                pitch: 1.0,
+                duck: 0.0,
+            };
+            output.send(rendered(play, self.soundtrack));
+        }
+    }
+
+    /// A skipped splash cuts its sting, so the menu's theme need not wait.
+    pub fn cut_logo(&mut self) {
+        #[cfg(feature = "audio")]
+        if let Some(output) = &self.output {
+            output.send(rendered(Command::CutHeld, self.soundtrack));
+        }
+    }
+
     /// T: the orchestral soundtrack, the 8-bit one, and back. The music
     /// playing crossfades to its other rendition; sounds already playing
     /// finish in the soundtrack they started in.

@@ -52,7 +52,8 @@ const FONT_BOLD: &[u8] = include_bytes!("../assets/fonts/JetBrainsMono-Bold.ttf"
 const ADVANCE_EM: f32 = 0.6;
 
 /// `BRYX_REDUCED_MOTION=1` (any value but `0` or empty) turns off screen
-/// and camera shake in both renderers. Every other effect is already
+/// and camera shake in both renderers, and shows the opening splash's
+/// finished logo still (`splash.rs`). Every other effect is already
 /// brief, event-bound, and free of flashing above 3 Hz (DESIGN.md,
 /// "Motion"). Read once.
 pub fn reduced_motion() -> bool {

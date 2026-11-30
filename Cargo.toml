@@ -103,3 +103,19 @@ optional = true
 # The state sent with each question (`judgment` takes a `serde_json::Value`).
 version = "1"
 optional = true
+
+# The splash's frames are PNGs decoded as they play (`src/splash.rs`).
+# Unoptimised, the decoder takes about 70 ms a frame: a debug run of the
+# game stutters through the logo and its test takes seconds. Only the
+# decoder is built optimised; the game's own code stays debuggable.
+[profile.dev.package.png]
+opt-level = 3
+
+[profile.dev.package.fdeflate]
+opt-level = 3
+
+[profile.dev.package.crc32fast]
+opt-level = 3
+
+[profile.dev.package.adler2]
+opt-level = 3

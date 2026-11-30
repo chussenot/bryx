@@ -169,6 +169,7 @@ for knocks, zaps and air.
 | `gate` | the Break capsule opens the gate | a grinding climb into an open fifth on trumpet and violins; panned to the right wall |
 | `expiring` | a timed power has 2 s left | two soft ticks falling a fifth, B to E; on the ball for a ball power, on the paddle for the rest. Seen as its hue pulsing at 2 Hz on that object (a steady fade with reduced motion) |
 | `life_lost`, `level_clear`, `game_over`, `victory` | stingers | the score's themes in miniature ([`music.md`](music.md#stingers)) |
+| `logo` | the opening splash | the screen coming on (a thump, a breath, a glass chirp), six pizzicato stamps up an open E in time with the picture, the open E held as the name is drawn, a glint for the cursor; no third, so the major chord stays Victory's. Holds the menu's music; cut when the splash is skipped |
 | `act_clear` | an act's last level cleared (8, 16, 24) | Spark bounding up, Ascent's head over a bass walking up to E, a held E minor; three bars at `level_clear`'s tempo, so the level-end sweep keeps its beat |
 | `music_menu`, `music_01`–`32` | loops | the score: see [`music.md`](music.md) |
 
