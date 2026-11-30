@@ -1095,6 +1095,8 @@ pub struct Renderer3D {
     record: hud::Record,
     /// The sound setting the HUD shows by the M key (`set_sound`).
     sound: Option<crate::hud::SoundKeys>,
+    /// The splash's texture and pipeline while it plays (`render_splash`).
+    splash: Option<crate::splash_gpu::SplashGpu>,
     /// The menu's mode picker, as `main.rs` last set it.
     menu: hud::MenuView,
 }
@@ -1439,6 +1441,7 @@ impl Renderer3D {
             autopilot,
             record: hud::Record::default(),
             sound: None,
+            splash: None,
             menu: hud::MenuView::default(),
         }
     }
@@ -1471,6 +1474,30 @@ impl Renderer3D {
         if self.menu != *view {
             self.menu = view.clone();
         }
+    }
+
+    /// The splash's frame on the window in place of the game
+    /// (`splash_gpu::present`): `frame` replaces the picture when the
+    /// splash has a new one (RGBA, `size`), `None` draws the last again.
+    pub fn render_splash(&mut self, frame: Option<&[u8]>, size: (u32, u32)) {
+        let splash = self.splash.get_or_insert_with(|| {
+            crate::splash_gpu::SplashGpu::new(&self.device, self.config.format, size)
+        });
+        if let Some(rgba) = frame {
+            splash.upload(&self.queue, rgba);
+        }
+        crate::splash_gpu::present(
+            &self.surface,
+            &self.config,
+            &self.device,
+            &self.queue,
+            splash,
+        );
+    }
+
+    /// The splash is over: its texture goes.
+    pub fn end_splash(&mut self) {
+        self.splash = None;
     }
 
     pub fn set_sound(&mut self, label: Option<crate::hud::SoundKeys>) {

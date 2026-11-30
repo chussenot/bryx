@@ -57,6 +57,9 @@ pub enum Cue {
     ActClear,
     GameOver,
     Victory,
+    /// The Bash Games splash's sting, timed to its animation
+    /// (`main.rs`, `splash.rs`).
+    Logo,
     // Music loops
     MusicMenu,
     /// The track for level 1..=[`LEVEL_TRACKS`].
@@ -66,7 +69,7 @@ pub enum Cue {
 impl Cue {
     /// Every cue that is not a level track.
     #[cfg(test)]
-    pub const NAMED: [Cue; 24] = [
+    pub const NAMED: [Cue; 25] = [
         Cue::Paddle,
         Cue::Brick,
         Cue::Armor,
@@ -90,6 +93,7 @@ impl Cue {
         Cue::ActClear,
         Cue::GameOver,
         Cue::Victory,
+        Cue::Logo,
         Cue::MusicMenu,
     ];
 
@@ -119,6 +123,7 @@ impl Cue {
             Cue::ActClear => "act_clear",
             Cue::GameOver => "game_over",
             Cue::Victory => "victory",
+            Cue::Logo => "logo",
             Cue::MusicMenu => "music_menu",
             Cue::Level(_) => return None,
         })
@@ -134,6 +139,7 @@ impl Cue {
                 | Cue::ActClear
                 | Cue::GameOver
                 | Cue::Victory
+                | Cue::Logo
                 | Cue::Launch
                 | Cue::Warp
         )

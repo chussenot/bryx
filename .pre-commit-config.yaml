@@ -3,8 +3,11 @@
 # the Impeccable skill (Apache-2.0) has files over the 500 KB limit and its
 # own whitespace conventions; the JetBrains Mono license text (OFL.txt) has
 # trailing spaces upstream. (The engines and their vendored C headers,
-# excluded here before, moved to chussenot/sonomorph.)
-exclude: ^(\.claude/skills/impeccable/|assets/fonts/)
+# excluded here before, moved to chussenot/sonomorph.) The opening splash's
+# packed frames are one deliberate binary over the limit (6.4 MB: the logo
+# at 1280x720, regenerated only when the logo changes; see
+# assets/splash/README.md).
+exclude: ^(\.claude/skills/impeccable/|assets/fonts/|assets/splash/bash-games-logo\.frames$)
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0

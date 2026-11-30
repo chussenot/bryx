@@ -1,0 +1,37 @@
+X:1
+T:logo
+C:BRYX
+M:4/4
+L:1/16
+Q:1/4=169
+K:C
+% The splash's sting: the Bash Games logo coming on. A thump and a chirp as
+% the screen warms up; six stamps up an open E (E, F sharp, B: no third, the
+% major chord stays Victory's), a quarter apart at 169, within 15 ms of the
+% picture's; the open E held as the name is drawn; a glint for the cursor.
+% The held notes decay (no master ramp in this engine) and end a beat early;
+% the last bar is rest for the echoes, which the build trims: about 4.7 s,
+% the splash is 4.5.
+%%hold on
+%%master 90.0
+%%bandlimit on
+%%instrument lead wave=pulse amp=26 duty=25 attack=2 decay=700 sustain=14 release=300 gate=92 vibrato=5 fx=1
+%%instrument harm wave=pulse amp=15 duty=40 attack=10 decay=1300 sustain=10 release=320 gate=96 fx=1
+%%instrument bass wave=triangle amp=30 attack=2 decay=1100 sustain=8 release=260 gate=92 fx=0
+%%instrument kick wave=triangle amp=42 attack=0 decay=70 sustain=0 release=40 gate=60 pitch=24 pitch_time=55 fx=0
+%%instrument tick wave=noise amp=10 attack=0 decay=14 sustain=0 release=14 gate=20 noise=metal fx=0
+%%instrument bell wave=pulse amp=12 duty=12 attack=0 decay=160 sustain=0 release=260 gate=60 fx=1
+%%effect 0 delay_steps=0 delay_feedback=0 delay_mix=0 drive=0 lowpass=10 mix=100
+%%effect 1 delay_steps=3 delay_feedback=30 delay_mix=24 drive=0 lowpass=8 reverb=14 reverb_size=60 reverb_damp=45 mix=90
+V:lead instrument=lead
+| !mp!e b e' z9 E4 | ^F4 !mf!B4 e4 ^f4 | !f!b12 z4 | z16 |
+V:harm instrument=harm
+| z16 | z16 | !mf![e^f]12 z4 | z16 |
+V:bass instrument=bass
+| z12 !mf!E,,4 | z8 B,,4 z4 | !f!E,,12 z4 | z16 |
+V:kick instrument=kick
+| !mf!E,,2 z14 | z16 | !mp!E,,2 z14 | z16 |
+V:tick instrument=tick
+| z12 !mp!c''4 | c''4 c''4 c''4 c''4 | !mf!c''4 z12 | z16 |
+V:bell instrument=bell
+| z16 | z16 | z11 !mf!e'2 !mp!b'3 | z16 |

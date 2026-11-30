@@ -32,6 +32,10 @@ in the order of the milestones, and ask before deviating.
   entity (paddle, ball, bricks, walls, HUD panels) is a colored/textured
   quad instance; target: the whole frame in one or two draw calls.
 - `src/levels.rs` — level definitions as const data (see Levels).
+- `src/splash.rs`, `src/splash_gpu.rs` — the opening splash (see
+  "Splash"): the packed frames and their clock, pure and tested headless;
+  and the texture and fullscreen pass that put a frame on the window,
+  shared by both renderers.
 - `src/events.rs` — `enum GameEvent { BrickDestroyed, BallLost, ... }`
   emitted by the simulation each tick; the render layer consumes them for
   effects, a future audio layer subscribes here.
@@ -86,6 +90,17 @@ a power-up the game has switched off (`--classic`) drops nothing:
 **HUD**: score (top-left), lives as icons (top-right), level number
 (top-center). Menu and pause screens: title + key hints, keyboard only;
 the menu also picks what to play (see "Choosing what to play").
+
+**Splash** (added after v1): before the menu, the studio's animated logo
+(`assets/splash/`) plays on black, whole and centered at 16:9, for 4.5 s,
+with its sting (the `logo` cue, in whichever soundtrack is on). Any key or
+click skips it, and that press does nothing else: it is not also a menu
+choice. Played through, the sting rings out over the menu, whose music
+waits for it; skipped, the sting is cut. With `BRYX_REDUCED_MOTION` the
+finished logo shows still, for 1.5 s. `BRYX_SPLASH=off` starts at the
+menu. The splash is presentation, not a game state: the simulation does
+not tick while it plays, so the game's clock, replays and the autopilot
+start when it ends.
 
 ## Levels
 

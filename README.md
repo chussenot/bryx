@@ -178,7 +178,11 @@ played by `--autopilot` never set them.
 Bricks are told apart by pattern as well as color: a plain panel (normal,
 one hit), a plate held by four rivets (armored), the same plate cracked
 (armored, one hit left), diagonal hatching (indestructible). Set
-`BRYX_REDUCED_MOTION=1` to turn off screen and camera shake.
+`BRYX_REDUCED_MOTION=1` to turn off screen and camera shake (and to show
+the opening logo still, for 1.5 s).
+
+The game opens on the Bash Games logo and its sting (4.5 s): any key or
+click skips it, and `BRYX_SPLASH=off` starts at the menu.
 
 Every impact has its own signature:
 - a brick glows from its outline and throws splinters off the struck face;

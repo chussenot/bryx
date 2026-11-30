@@ -49,6 +49,8 @@ mod rally;
 mod render;
 #[path = "../render3d/mod.rs"]
 mod render3d;
+#[path = "../splash_gpu.rs"]
+mod splash_gpu;
 #[path = "../structure.rs"]
 mod structure;
 

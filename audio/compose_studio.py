@@ -1156,7 +1156,49 @@ Written by audio/compose_studio.py: do not edit.""")
     return sc
 
 
-STINGERS = [level_clear, life_lost, game_over, victory]
+def logo():
+    sc = Score("logo", "Logo", "sus2", 60, 1, loop=False, tail=0.5, comment="""
+The splash's sting (assets/splash/): the Bash Games logo coming on. At 60
+BPM a beat is a second, so every time here is the animation's own. The
+screen warming up: a soft thump, a breath of air, a glass chirp. Six
+stamps (1.05 s, then every 0.3556 s), each the next note of an open E
+(E, F sharp, B) on pizzicato violins and the bell. The sixth stamp is
+where the name is drawn: the open E held, strings, horns and a pad.
+No third: the major chord stays Victory's, and the menu's Dorian takes
+over without a clash. A glint for the cursor at 3.85 s, then it fades out
+with the picture's hold. Untimed parts (spread 0), so each hit lands on
+its frame. Written by audio/compose_studio.py: do not edit.""")
+    # The screen coming on.
+    sc.note(0, 0.3, "electronic_pulse", 28, DYN["mf"], 0.0)
+    sc.note(0, 0.6, "electronic_air", 69, DYN["mp"], 0.0)
+    sc.ramp("electronic_air.gain", 0, 0.6, -10, -30)
+    for k, q in enumerate((76, 83, 88)):
+        sc.note(0.05 + 0.07 * k, 0.12, "synth_glass", q, DYN["mp"] - 6 * k, 0.0)
+    # The six stamps, up the open E, growing.
+    stamps = [1.05 + k * 0.35556 for k in range(6)]
+    for k, (t, q) in enumerate(zip(stamps, (64, 66, 71, 76, 78, 83))):
+        vel = DYN["mp"] + 5 * k
+        sc.note(t, 0.3, "strings_high_pizz", q, vel, 0.0)
+        sc.note(t, 0.2, "synth_glass", q + 12, vel - 14, 0.0)
+        sc.note(t, 0.05, "electronic_metal", 84, DYN["p"], 0.0)
+    for t, q in ((stamps[0], 40), (stamps[3], 47)):
+        sc.note(t, 0.6, "strings_low_pizz", q, DYN["mf"], 0.0)
+    # The name: the open E on the sixth stamp, held to the end.
+    bloom, held = stamps[5], 4.0 - stamps[5]
+    for inst, notes, vel in [("strings_high", (76, 78, 83), DYN["mf"]), ("strings_mid", (64, 66, 71), DYN["mf"]),
+                             ("strings_low", (40, 52), DYN["mf"]), ("brass_horns", (52, 59, 64), DYN["mp"]),
+                             ("synth_pad", (64, 66, 71), DYN["p"])]:
+        for q in notes:
+            sc.note(bloom, held, inst, q, vel, 0.0)
+    sc.note(bloom, 1.0, "timpani", 40, DYN["mp"], 0.0)
+    # The cursor's glint.
+    sc.note(3.85, 0.3, "synth_glass", 88, DYN["mp"], 0.0)
+    sc.note(3.92, 0.4, "synth_glass", 95, DYN["p"], 0.0)
+    sc.ramp("master.gain", 3.7, 4.5, 0, -36)
+    return sc
+
+
+STINGERS = [level_clear, life_lost, game_over, victory, logo]
 
 
 # ------------------------------------------------------------ effects ---

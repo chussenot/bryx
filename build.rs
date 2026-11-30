@@ -164,13 +164,14 @@ fn track_modes() {
     std::fs::write(format!("{out_dir}/track_modes.rs"), out).expect("write track_modes.rs");
 }
 
-/// The effects' WESL shaders (`src/shaders/`), each entry module compiled
-/// with its imports to one plain WGSL file in OUT_DIR, which `fx/gpu.rs`
-/// `include_str!`s. Functions no entry point uses are stripped. A WESL
-/// error fails the build with the compiler's own diagnostic.
+/// The WESL shaders (`src/shaders/`), each entry module compiled with its
+/// imports to one plain WGSL file in OUT_DIR, which `fx/gpu.rs` (and, for
+/// the splash, `splash_gpu.rs`) `include_str!`s. Functions no entry point
+/// uses are stripped. A WESL error fails the build with the compiler's own
+/// diagnostic.
 fn compile_shaders() {
     println!("cargo:rerun-if-changed=src/shaders");
-    for entry in ["fx_geometry", "bloom", "composite"] {
+    for entry in ["fx_geometry", "bloom", "composite", "splash"] {
         let compiled = wesl::Compiler::default()
             .compile(format!("src/shaders/{entry}.wesl"))
             .inspect_err(|e| eprintln!("{e}"))

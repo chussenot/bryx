@@ -1,0 +1,64 @@
+# The splash's sting (assets/splash/): the Bash Games logo coming on. At 60
+# BPM a beat is a second, so every time here is the animation's own. The
+# screen warming up: a soft thump, a breath of air, a glass chirp. Six
+# stamps (1.05 s, then every 0.3556 s), each the next note of an open E
+# (E, F sharp, B) on pizzicato violins and the bell. The sixth stamp is
+# where the name is drawn: the open E held, strings, horns and a pad.
+# No third: the major chord stays Victory's, and the menu's Dorian takes
+# over without a clash. A glint for the cursor at 3.85 s, then it fades out
+# with the picture's hold. Untimed parts (spread 0), so each hit lands on
+# its frame. Written by audio/compose_studio.py: do not edit.
+score 1
+title Logo
+# mode E sus2
+tempo 0 60
+length 4
+tail 0.5
+seed 1
+include @library/instruments/desk.inc
+include @library/instruments/orchestra.inc
+include @library/instruments/electronic.inc
+note 0.0000 0.3000 electronic_pulse 28 76
+note 0.0000 0.6000 electronic_air 69 64
+ramp electronic_air.gain 0 0.6 -10 -30 smooth
+note 0.0500 0.1200 synth_glass 76 64
+note 0.1200 0.1200 synth_glass 83 58
+note 0.1900 0.1200 synth_glass 88 52
+note 1.0500 0.3000 strings_high_pizz 64 67
+note 1.0500 0.2000 synth_glass 76 50
+note 1.0500 0.0500 electronic_metal 84 50
+note 1.4056 0.3000 strings_high_pizz 66 66
+note 1.4056 0.2000 synth_glass 78 55
+note 1.4056 0.0500 electronic_metal 84 50
+note 1.7611 0.3000 strings_high_pizz 71 71
+note 1.7611 0.2000 synth_glass 83 60
+note 1.7611 0.0500 electronic_metal 84 50
+note 2.1167 0.3000 strings_high_pizz 76 81
+note 2.1167 0.2000 synth_glass 88 65
+note 2.1167 0.0500 electronic_metal 84 50
+note 2.4722 0.3000 strings_high_pizz 78 87
+note 2.4722 0.2000 synth_glass 90 70
+note 2.4722 0.0500 electronic_metal 84 50
+note 2.8278 0.3000 strings_high_pizz 83 85
+note 2.8278 0.2000 synth_glass 95 75
+note 2.8278 0.0500 electronic_metal 84 50
+note 1.0500 0.6000 strings_low_pizz 40 77
+note 2.1167 0.6000 strings_low_pizz 47 75
+note 2.8278 1.1722 strings_high 76 77
+note 2.8278 1.1722 strings_high 78 80
+note 2.8278 1.1722 strings_high 83 79
+note 2.8278 1.1722 strings_mid 64 79
+note 2.8278 1.1722 strings_mid 66 79
+note 2.8278 1.1722 strings_mid 71 76
+note 2.8278 1.1722 strings_low 40 72
+note 2.8278 1.1722 strings_low 52 74
+note 2.8278 1.1722 brass_horns 52 68
+note 2.8278 1.1722 brass_horns 59 63
+note 2.8278 1.1722 brass_horns 64 64
+note 2.8278 1.1722 synth_pad 64 50
+note 2.8278 1.1722 synth_pad 66 50
+note 2.8278 1.1722 synth_pad 71 50
+note 2.8278 1.0000 timpani 40 61
+note 3.8500 0.3000 synth_glass 88 64
+note 3.9200 0.4000 synth_glass 95 50
+ramp master.gain 3.7 4.5 0 -36 smooth
