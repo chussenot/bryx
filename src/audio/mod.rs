@@ -58,6 +58,7 @@ fn rendered(command: Command, soundtrack: Soundtrack) -> Rendered {
         C::MusicLevel(level) => C::MusicLevel(level),
         C::Enable { effects, music } => C::Enable { effects, music },
         C::CutHeld => C::CutHeld,
+        C::Volume(level) => C::Volume(level),
     }
 }
 
