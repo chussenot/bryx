@@ -53,13 +53,13 @@ audio = ["sonomorph/output", "dep:sonomorph"]
 
 [dependencies.sonomorph]
 # BRYX's sound engine, extracted to its own crate so other games can use
-# it (chussenot/sonomorph, 0.3.0, tag `0.3.0`, pinned by rev): the mixer
+# it (chussenot/sonomorph, 0.4.0, tag `0.4.0`, pinned by rev): the mixer
 # the director speaks to, always built (pure Rust: QOA decoding, mu-law,
 # no features), and with `audio` its device stream through cpal
 # (`output`; on Linux it needs libasound2-dev). Replaces the cpal
 # dependency and src/audio/{mixer,qoa,mulaw,output}.rs.
 git = "https://github.com/chussenot/sonomorph"
-rev = "a0f71834b9722a0ebfbbbdab6a959e6c820b362d"
+rev = "dd70da630f63db8f953c4d3925dc154d0a738b35"
 default-features = false
 
 [build-dependencies.wesl]
@@ -81,7 +81,7 @@ version = "0.6.0"
 #   audio/cues/*.abc, the 8-bit soundtrack.
 # Replaces the cc build-dependency and the C sources; it needs a C compiler.
 git = "https://github.com/chussenot/sonomorph"
-rev = "a0f71834b9722a0ebfbbbdab6a959e6c820b362d"
+rev = "dd70da630f63db8f953c4d3925dc154d0a738b35"
 features = ["render-advanced", "render"]
 optional = true
 
